@@ -1,0 +1,1 @@
+new 0 norender 1 dt 0.033 bot 1 break 3 auto 40000 stat

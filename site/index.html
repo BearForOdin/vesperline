@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vesperline</title>
+<meta name="claude:search" content="Landing page for Vesperline, a free first-person sci-fi shooter for Windows and Android. Shows the game's real graphics with a slider between the finished picture and its wireframe, the squad, seven weapons, the alien creatures, the controls, and download links with install steps. Dusk pink, storm grey and night blue bands.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A first-person shooter for Windows and Android. Hold the Halcyon Relay for twelve waves so the last ship can leave.">
+<meta property="og:title" content="Vesperline">
+<meta property="og:description" content="Hold the relay for twelve waves so the last ship can leave. Free for Windows and Android.">
+<meta property="og:image" content="img/share.jpg">
+<meta name="theme-color" content="#d9bbc4">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --dusk:#d9bbc4; --ink:#2a1922; --plum:#5a3540;
+  --storm:#44515b; --rain:#e6ecef;
+  --scan:#0e1120; --ice:#9fe6f2;
+  --night:#1c2740; --star:#e3e9f5;
+  --sun:#f3c793;
+  --head:"Barlow Condensed",Bahnschrift,"DIN Alternate","Arial Narrow",sans-serif;
+  --body:Barlow,Bahnschrift,"Segoe UI",system-ui,sans-serif;
+  --pad:clamp(20px,4.6vw,64px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--dusk);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
+img{display:block;width:100%;height:auto}
+h1,h2,h3{font-family:var(--head);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,60px);line-height:1.02;max-width:18ch}
+h3{font-size:30px;line-height:1.1}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+nav{display:flex;align-items:center;gap:6px 26px;padding:10px var(--pad);font-weight:600;font-size:16px}
+nav img{width:34px;height:34px;border-radius:8px}
+nav a{text-decoration:none;padding:9px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav a:first-child{margin-right:auto;padding:0}
+
+/* the finished picture and its wireframe are the same frame of the game */
+.wipe{--x:72%;position:relative;height:clamp(300px,100svh - 396px,860px);background:var(--scan);overflow:hidden}
+.wipe img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 42%}
+.wipe .wire{clip-path:inset(0 0 0 var(--x))}
+.wipe i{position:absolute;inset:0 auto 0 var(--x);width:3px;margin-left:-1.5px;background:var(--ice);pointer-events:none}
+.wipe i::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:var(--ice) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46' fill='none' stroke='%230e1120' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 15l-8 8 8 8M29 15l8 8-8 8'/%3E%3C/svg%3E")}
+.wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.wipe input:focus-visible~i::after{outline:3px solid #fff;outline-offset:3px}
+
+.title{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 56px;align-items:end;padding:14px var(--pad) 72px}
+h1{font-size:clamp(58px,10.4vw,152px);line-height:.84;letter-spacing:.035em;margin-left:-.03em}
+.title p{font-size:19px}
+.title .hint{font-size:15px;grid-column:1/-1;margin-bottom:8px;color:var(--plum)}
+.get{display:grid;gap:10px;width:310px}
+.btn{display:block;background:var(--ink);color:#fff;text-decoration:none;padding:13px 20px 14px;font:600 25px/1.15 var(--head);letter-spacing:.01em}
+.btn small{display:block;font:400 15px/1.35 var(--body);letter-spacing:0;opacity:.86}
+.btn:hover{background:#46202f}
+.btn:active{transform:translateY(1px)}
+
+section{padding:0 var(--pad) 84px}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 56px;align-items:end;margin-bottom:38px}
+.full{margin:0 calc(var(--pad)*-1)}
+
+.squad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.squad div{padding:20px 28px 0 var(--pad)}
+.squad div+div{padding-left:28px}
+.squad article{display:grid;grid-template-rows:auto 1fr}
+.squad img{aspect-ratio:4/5;object-fit:cover}
+.squad p{margin-top:8px}
+
+.storm{background:var(--storm);color:var(--rain)}
+.shot{height:clamp(260px,74svh,860px);object-fit:cover;object-position:50% 60%}
+.storm .lead,.night .lead{padding-top:48px}
+.storm{padding-bottom:36px}
+
+.guns{background:var(--scan);color:#e8f4f7;padding-top:72px;padding-bottom:0}
+.rack{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:stretch;gap:0 40px}
+.rack [role=tablist]{display:grid;align-content:center}
+.rack button{all:unset;box-sizing:border-box;cursor:pointer;min-height:52px;display:flex;align-items:center;font:600 29px/1 var(--head);color:#93a7b1;padding:4px 0}
+.rack button:hover{color:#fff}
+.rack button[aria-selected=true]{color:var(--ice)}
+.rack button:focus-visible{outline:3px solid var(--ice);outline-offset:-2px}
+.rack figure{margin:0 calc(var(--pad)*-1) 0 0}
+.rack img{aspect-ratio:13/7;object-fit:cover}
+.rack figcaption{padding:4px var(--pad) 64px 0;min-height:154px}
+.rack figcaption p+p{margin-top:6px;color:#a9bdc6}
+
+.night{background:var(--night);color:var(--star)}
+.pack{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.pack div{padding:16px 22px 0 var(--pad)}
+.pack article+article div{padding-left:20px}
+.pack img{aspect-ratio:9/10;object-fit:cover}
+.pack p{font-size:16px;margin-top:6px}
+
+.down{background:var(--sun);padding-top:72px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 72px;margin-top:34px;align-items:start}
+.cols .btn{max-width:380px;margin-bottom:20px}
+.down .btn:hover{background:#4b2734}
+ol{margin:0;padding-left:1.25em;max-width:60ch}
+li{padding-left:.3em;margin-bottom:9px}
+.need{margin-top:18px}
+.keys{padding-top:64px}
+.keys h2{margin-bottom:26px}
+table{width:100%;border-collapse:collapse;font-size:17px}
+caption{text-align:left;font:600 27px/1.2 var(--head);padding-bottom:10px}
+th{font-weight:600;text-align:left;width:46%}
+th,td{padding:7px 14px 7px 0;vertical-align:top}
+details{margin-top:44px;max-width:80ch}
+summary{cursor:pointer;font-weight:600;padding:8px 0}
+code{font:15px/1.5 Consolas,ui-monospace,monospace;overflow-wrap:anywhere}
+.keys{background:var(--sun)}
+footer{background:var(--ink);color:#e9d5db;padding:40px var(--pad) 52px;font-size:16px;display:grid;gap:10px}
+footer p{max-width:78ch}
+
+@media (max-width:1000px){
+  .title{grid-template-columns:1fr}
+  .get{grid-template-columns:repeat(2,minmax(0,1fr));width:auto}
+  .lead{grid-template-columns:1fr;align-items:start}
+  .rack{grid-template-columns:1fr;gap:12px}
+  .rack figure{order:-1;margin:0 calc(var(--pad)*-1)}
+  .rack figcaption{padding:4px var(--pad) 0;min-height:128px}
+  .rack [role=tablist]{display:flex;flex-wrap:wrap;gap:0 26px;padding-bottom:56px}
+  .rack button{min-height:48px;font-size:27px}
+  .pack{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(66vw,300px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+  .pack article{scroll-snap-align:start}
+}
+@media (max-width:700px){
+  body{font-size:16.5px}
+  nav{gap:4px 18px}
+  nav a.opt{display:none}
+  .wipe{height:clamp(300px,100svh - 480px,620px)}
+  .title{padding-top:20px;padding-bottom:52px}
+  .get{grid-template-columns:1fr}
+  .get [data-file=android]{order:-1}
+  h1{font-size:19.2vw}
+  .squad{grid-template-columns:1fr;gap:34px}
+  .squad div,.squad div+div{padding:16px var(--pad) 0}
+  .squad img{aspect-ratio:1/1;object-position:50% 12%}
+  .shot{height:56svh;object-position:44% 60%}
+  .cols{grid-template-columns:1fr}
+  section{padding-bottom:64px}
+  .storm{padding-bottom:28px}.guns{padding-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:active{transform:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Page">
+  <a href="#top" aria-label="Vesperline, top of page"><img src="img/icon.png" alt="" width="34" height="34"></a>
+  <a class="opt" href="#squad">Squad</a>
+  <a class="opt" href="#weapons">Weapons</a>
+  <a class="opt" href="#creatures">Creatures</a>
+  <a href="#controls">Controls</a>
+  <a href="#download">Download</a>
+</nav>
+
+<main id="top">
+<div class="wipe" id="wipe">
+  <picture>
+    <source media="(max-width:700px)" srcset="img/hero-tall.webp">
+    <img src="img/hero.webp" alt="Three armoured soldiers stand with their backs to us at sunset. Across the valley a giant four-legged creature steps past a radio tower while smaller ones run at them." fetchpriority="high">
+  </picture>
+  <picture>
+    <source media="(max-width:700px)" srcset="img/hero-tall-wire.webp">
+    <img class="wire" src="img/hero-wire.webp" alt="">
+  </picture>
+  <input type="range" id="x" min="0" max="100" step="1" value="72" aria-label="Slide between the finished picture and its wireframe">
+  <i></i>
+</div>
+
+<div class="title">
+  <p class="hint">Drag across the picture to see its wireframe. In the game it is the F2 key.</p>
+  <div>
+    <h1>VESPERLINE</h1>
+    <p style="margin-top:18px">The last ship off the planet Vesper needs time. You and two squadmates hold the Halcyon Relay for twelve waves so it can leave.</p>
+    <p style="margin-top:10px;font-size:17px">Free. No account, no ads, and it plays without internet.</p>
+  </div>
+  <div class="get">
+    <a class="btn" data-file="windows" href="https://drive.google.com/drive/folders/17umAJGX1Jw83oBL7WQ_A1sQVr95iUdyU">Download for Windows<small>86 MB, Windows 10 or 11</small></a>
+    <a class="btn" data-file="android" href="https://drive.google.com/drive/folders/17umAJGX1Jw83oBL7WQ_A1sQVr95iUdyU">Download for Android<small>26 MB, Android 10 or newer</small></a>
+  </div>
+</div>
+
+<section id="squad">
+  <div class="lead">
+    <h2>Pick one. The other two come with you.</h2>
+    <p>Each soldier has their own speed, armour and ability. The two you leave out fight beside you, and if one goes down you can get them back up.</p>
+  </div>
+  <div class="squad full">
+    <article><img src="img/kade.webp" alt="Kade in white armour with a red visor, holding a rifle" loading="lazy"><div>
+      <h3>Kade, vanguard</h3>
+      <p>Third tour on Vesper. Holds the middle because someone has to. Bulwark Pulse refills the shield and throws back everything close.</p></div></article>
+    <article><img src="img/rook.webp" alt="Rook in heavy yellow armour, holding a shotgun" loading="lazy"><div>
+      <h3>Rook, heavy</h3>
+      <p>Demolition engineer. Built half the relay and would rather not see it go. Salvo Rack launches eight homing missiles.</p></div></article>
+    <article><img src="img/sorel.webp" alt="Sorel in slim green armour with a single glowing eyepiece" loading="lazy"><div>
+      <h3>Sorel, wraith</h3>
+      <p>Long-range scout with a double jump. Quiet on the radio, and already behind you. Slipstream slows time while you keep moving.</p></div></article>
+  </div>
+</section>
+
+<section class="storm">
+  <img class="shot full" style="width:calc(100% + var(--pad)*2);max-width:none" src="img/storm.webp" alt="First-person view in heavy rain. A lightning gun arcs between glowing creatures in front of the tower." loading="lazy">
+  <div class="lead">
+    <h2>By wave five it is raining.</h2>
+    <p>You defend one place for one long evening: four waves at sunset, four in a storm, and the last four at night. Between waves you get a short break to spend what you earned, or you can call the next wave early for extra salvage.</p>
+  </div>
+</section>
+
+<section class="guns" id="weapons">
+  <div class="lead">
+    <h2>Seven guns, and every upgrade shows.</h2>
+    <p>Kills drop salvage. Take it to a fabricator to improve a gun’s barrel, magazine and action, then add the one mod only that gun can have. Your armour has five upgrades of its own, and the new parts appear on the suit.</p>
+  </div>
+  <div class="rack">
+    <div role="tablist" aria-label="Weapons" aria-orientation="vertical" id="rack"></div>
+    <figure role="tabpanel" id="gun" aria-live="polite">
+      <img src="img/harrow.webp" alt="The Harrow rifle, fully upgraded, in the fabricator’s wireframe view" width="1300" height="700">
+      <figcaption><p>Assault rifle. Accurate in bursts, honest at every range.</p><p>Twin Feed: every fourth round is an explosive tip.</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="night" id="creatures">
+  <img class="shot full" style="width:calc(100% + var(--pad)*2);max-width:none;object-position:50% 40%" src="img/night.webp" alt="First-person view at night. The Cantor, a giant creature with one burning eye, stands over the relay as its shells land around the player." loading="lazy">
+  <div class="lead">
+    <h2>Wave twelve brings the Cantor.</h2>
+    <p>Everything that comes out of the dust has a weak spot, and nothing dies quickly if you miss it.</p>
+  </div>
+  <div class="pack full" id="pack" tabindex="0" role="region" aria-label="The five creatures">
+    <article><img src="img/skitter.webp" alt="Skitter, a low four-legged creature with a pale skull" loading="lazy"><div><h3>Skitter</h3><p>Fast and fragile. It leaps when it gets close, so shoot it out of the air.</p></div></article>
+    <article><img src="img/warden.webp" alt="Warden, a tall horned creature on three legs with a glowing chest" loading="lazy"><div><h3>Warden</h3><p>Carries a shield and a rifle. Break the shield, then aim for the head.</p></div></article>
+    <article><img src="img/bulwark.webp" alt="Bulwark, a huge creature that walks on armoured forearms" loading="lazy"><div><h3>Bulwark</h3><p>Its forearms stop bullets. The core on its back does not.</p></div></article>
+    <article><img src="img/seer.webp" alt="Seer, a flying creature with one bright eye and hanging tendrils" loading="lazy"><div><h3>Seer</h3><p>Flies, shields the others and burns you with a beam. Kill it first.</p></div></article>
+    <article><img src="img/cantor.webp" alt="Cantor, as tall as the street lamps, with a burning eye" loading="lazy"><div><h3>Cantor</h3><p>Hit the eye and the glowing spine. Jump when the shockwave comes.</p></div></article>
+  </div>
+</section>
+
+<section class="down" id="download">
+  <h2>Download Vesperline</h2>
+  <div class="cols">
+    <div>
+      <a class="btn" data-file="windows" href="https://drive.google.com/drive/folders/17umAJGX1Jw83oBL7WQ_A1sQVr95iUdyU">Download for Windows<small>VESPERLINE.exe, 86 MB, version 1.0.1</small></a>
+      <ol>
+        <li>Download VESPERLINE.exe from Google Drive. Drive warns about every program file; choose Download anyway.</li>
+        <li>Double-click the file. There is nothing to install.</li>
+        <li>If Windows says it protected your PC, choose More info, then Run anyway. It says this because the game is new and unsigned.</li>
+      </ol>
+      <p class="need">Needs Windows 10 or 11, DirectX 11 graphics and a processor with AVX2, which most have had since 2015. It runs on laptop graphics such as Intel HD 620 and lowers its own resolution to keep up.</p>
+    </div>
+    <div>
+      <a class="btn" data-file="android" href="https://drive.google.com/drive/folders/17umAJGX1Jw83oBL7WQ_A1sQVr95iUdyU">Download for Android<small>VESPERLINE.apk, 26 MB, version 1.0.1</small></a>
+      <ol>
+        <li>Download VESPERLINE.apk from Google Drive on your phone.</li>
+        <li>Tap the file. If Android asks, allow installs from the app you opened it with.</li>
+        <li>If Play Protect does not recognise it, choose More details, then Install anyway. The game is not in the Play Store.</li>
+      </ol>
+      <p class="need">Needs Android 10 or newer on a 64-bit phone, which covers most phones since 2017. It asks for no permissions.</p>
+    </div>
+  </div>
+  <details>
+    <summary>Check that your download is the real file</summary>
+    <p>These are the SHA-256 fingerprints of version 1.0.1.</p>
+    <p style="margin-top:10px">VESPERLINE.exe<br><code id="sha-exe">f026a1f360ee4aace23238127f9d033a51235d24d87895c2d4ec107293084444</code></p>
+    <p style="margin-top:10px">VESPERLINE.apk<br><code id="sha-apk">b653944194684b775718a55588b35dbd1c6846ea508d5efc0d475b184e820a0f</code></p>
+  </details>
+
+  <div class="keys" id="controls">
+    <h2>Controls</h2>
+    <div class="cols" style="margin-top:0">
+      <table><caption>Keyboard and mouse</caption><tbody>
+        <tr><th scope="row">W A S D, mouse</th><td>Move, look</td></tr>
+        <tr><th scope="row">Left, right button</th><td>Fire, aim</td></tr>
+        <tr><th scope="row">Shift, Space, Ctrl</th><td>Sprint, jump, crouch</td></tr>
+        <tr><th scope="row">R, Q</th><td>Reload, switch weapon</td></tr>
+        <tr><th scope="row">G, V</th><td>Grenade, melee</td></tr>
+        <tr><th scope="row">E</th><td>Your soldier’s ability</td></tr>
+        <tr><th scope="row">X, T</th><td>Scan for enemies, torch</td></tr>
+        <tr><th scope="row">F</th><td>Use a fabricator, or hold to revive</td></tr>
+        <tr><th scope="row">N</th><td>Call the next wave early</td></tr>
+        <tr><th scope="row">F2, F12</th><td>Wireframe view, screenshot</td></tr>
+      </tbody></table>
+      <table><caption>Touch</caption><tbody>
+        <tr><th scope="row">Left thumb</th><td>Move. Push past the ring to sprint</td></tr>
+        <tr><th scope="row">Right thumb</th><td>Look around</td></tr>
+        <tr><th scope="row">Orange target</th><td>Fire. Drag it to keep aiming</td></tr>
+        <tr><th scope="row">Aim</th><td>Sights or scope, on and off</td></tr>
+        <tr><th scope="row">Weapon panel</th><td>Tap to swap weapons</td></tr>
+        <tr><th scope="row">Orange banner</th><td>Open a fabricator, revive, or call the next wave</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Every picture on this page was rendered by the game itself.</p>
+  <p>Code, models, animation, sound and music were made for this game, in C++. Surface photos and skies are from <a href="https://polyhaven.com">Poly Haven</a> (public domain). Lettering is Barlow by Jeremy Tribby. Image and font reading uses stb by Sean Barrett.</p>
+  <p><a href="https://github.com/BearForOdin/vesperline">Source code on GitHub</a></p>
+</footer>
+
+<script>
+{
+  const wipe = document.getElementById('wipe'), x = document.getElementById('x'), REST = 72;
+  const set = v => wipe.style.setProperty('--x', v + '%');
+  let run = 0;
+  x.addEventListener('input', () => { cancelAnimationFrame(run); set(x.value); });
+  // the game boots by scanning the world in from its wireframe; the page opens the same way, once
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    set(0); x.value = 0; let t0;
+    const pics = [...wipe.querySelectorAll('img')].map(i => i.decode().catch(() => {}));
+    const step = t => { t0 ??= t; const k = Math.min(1, (t - t0) / 1900), v = REST * (1 - (1 - k) ** 3); set(v); x.value = v; if (k < 1) run = requestAnimationFrame(step); };
+    Promise.race([Promise.all(pics), new Promise(r => setTimeout(r, 4000))]).then(() => { if (+x.value === 0) run = requestAnimationFrame(step); });
+  }
+
+  const guns = [
+    ['Harrow', 'harrow', 'Assault rifle. Accurate in bursts, honest at every range.', 'Twin Feed: every fourth round is an explosive tip.'],
+    ['Breaker', 'breaker', 'Pump shotgun. Ends arguments inside ten metres.', 'Dragon Vent: pellets set targets on fire.'],
+    ['Longfall', 'longfall', 'Rail rifle. Punches through everything in a line.', 'Arc Coil: each kill sends lightning into whatever is near.'],
+    ['Kestrel', 'kestrel', 'Sidearm. Fast to draw, generous on head shots.', 'Runaway Sear: fully automatic, and head shots give a round back.'],
+    ['Tempest', 'tempest', 'Arc projector. Lightning that jumps between targets.', 'Overload: arcs jump to three more targets and stun for longer.'],
+    ['Hammerfall', 'hammerfall', 'Rotary launcher. Six shells, wide blast.', 'Cluster Core: shells split into four bomblets.'],
+    ['Thorn-Lance', 'thornlance', 'Grown, not built. Its bolts burn through shields.', 'Heartwood: bolts pierce and leave burning ground.'],
+  ];
+  const rack = document.getElementById('rack'), panel = document.getElementById('gun'), pic = panel.querySelector('img'), cap = panel.querySelectorAll('p');
+  rack.innerHTML = guns.map((g, i) => `<button role="tab" id="g${i}" aria-controls="gun" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${g[0]}</button>`).join('');
+  const tabs = [...rack.children];
+  const show = (i, focus) => {
+    const g = guns[i]; tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+    pic.src = `img/${g[1]}.webp`; pic.alt = `The ${g[0]}, fully upgraded, in the fabricator’s wireframe view`; cap[0].textContent = g[2]; cap[1].textContent = g[3]; if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(i));
+    t.addEventListener('pointerenter', () => { new Image().src = `img/${guns[i][1]}.webp`; });
+    t.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); show((i + d + guns.length) % guns.length, true); } });
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# the Android signing key: losing or leaking it cannot be undone
+android/key/
+*.p12
+*.keystore
+*.jks
+.env*
+password.txt
+
+# built files
+obj/
+cache/
+dist/
+/vesperline.exe
+tools/*.exe
+__pycache__/
+
+# downloaded or generated, see README
+assets/src/
+android/ndk/
+android/dl/
+android/avd/
+android/test/
+android/assets/
+
+# what the game writes while you play or test
+*.sav
+crash.txt
+screenshots/
+shots/
+tests/*.log
+res/app.res

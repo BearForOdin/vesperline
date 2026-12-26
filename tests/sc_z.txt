@@ -1,0 +1,11 @@
+new 1 noscan scale 1 q 2 dt 0.0333 act 2 run 5 wave 12 pos -5 -38 9 5 gun 5 ups run 100 foe 4 -1 -14 190 run 115 pos -5 -38 9 5
+run 9
+run 9
+run 9
+run 9
+run 9
+run 9
+run 9
+run 9
+run 9 shot obj/web/z18.png
+run 9

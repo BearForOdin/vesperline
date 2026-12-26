@@ -1,0 +1,1 @@
+new 0 norender 1 dt 0.033 bot 1 break 3 auto 10000 foes run 90 foes run 300 foes stat

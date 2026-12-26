@@ -1,0 +1,4 @@
+hud 0 new 0 noscan scale 0.8 q 2 pos -60 -60 0 0 break 999 dt 0.0333 run 50
+pose 0 1 -26.6 -28.2 34 pose 1 2 -24.0 -29.6 46 pose 2 0 -28.9 -27.6 26
+foe 0 -17 -21 215 foe 0 -14 -23.5 235 foe 1 -9 -17 225 foe 2 -3 -22 235 foe 3 -21 -6 200 foe 4 1 -6 216 run 84 cam -29.5 2.5 -35.2 34 3 46
+run 1 dt 0.0002 run 14 shot obj/web/hero.png wire 2 run 12 shot obj/web/hero_wire.png wire 0

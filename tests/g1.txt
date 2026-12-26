@@ -1,0 +1,1 @@
+new 0 noscan scale 0.7 q 1 pos 0 -30 0 0 break 99 run 20 shot obj/shots/g1.png pos 2 -20 35 0 run 4 shot obj/shots/g2.png act 1 run 40 shot obj/shots/g3.png act 2 run 40 shot obj/shots/g4.png stat

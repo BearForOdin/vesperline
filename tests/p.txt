@@ -1,0 +1,4 @@
+new 0 noscan scale 0.5 q 1 run 40 shot obj/shots/p1.png
+q 0 run 25 shot obj/shots/p0.png
+q 2 run 25 shot obj/shots/p2.png
+clock run 20 stat

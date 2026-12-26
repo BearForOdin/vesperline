@@ -1,0 +1,1 @@
+new 0 noscan scale 0.5 pos 2 -20 0 0 break 99 run 4 salvage 5000 screen 4 run 14

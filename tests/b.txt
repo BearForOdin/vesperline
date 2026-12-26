@@ -1,0 +1,2 @@
+new 1 noscan scale 0.6 q 1 pos 0 -34 0 6 break 99 run 4 act 2 run 6 god spawn 4 0 4 run 20 shot obj/shots/b1.png run 30 shot obj/shots/b2.png god key 69 run 12 shot obj/shots/b3.png
+act 1 run 14 shot obj/shots/b4.png act 0 wave 2 run 40 shot obj/shots/b5.png run 40 shot obj/shots/b6.png stat

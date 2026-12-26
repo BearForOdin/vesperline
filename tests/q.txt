@@ -1,0 +1,1 @@
+new 0 noscan scale 0.5 q 0 run 45 shot obj/shots/q0.png tris q 1 run 45 shot obj/shots/q1.png scale 0.67 run 45 shot obj/shots/q2.png q 2 scale 0.75 run 45 shot obj/shots/q3.png

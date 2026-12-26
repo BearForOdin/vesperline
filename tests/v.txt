@@ -1,0 +1,2 @@
+new 0 noscan scale 0.67 q 1 pos 2 -20 0 0 break 99 dt 0.0167 run 100 hold 1 run 30 shot obj/shots/v1.png release 1 run 20 key 82 run 30 shot obj/shots/v2.png run 22 shot obj/shots/v3.png run 25 shot obj/shots/v4.png run 60 key 71 run 14 shot obj/shots/v5.png run 90 key 86 run 14 shot obj/shots/v6.png
+act 1 run 60 pos -18 -30 40 2 run 20 shot obj/shots/v7.png

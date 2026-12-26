@@ -1,0 +1,1 @@
+new 0 noscan scale 0.6 q 1 pos 2 -20 0 0 break 99 run 4 salvage 5000 screen 4 run 14 shot obj/shots/arm1.png armw 2 run 14 shot obj/shots/arm2.png tab 1 run 14 shot obj/shots/arm3.png stat

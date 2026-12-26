@@ -1,0 +1,1 @@
+new 0 norender 1 dt 0.033 bot 1 god wave 12 run 700 foes stat kill run 60 stat run 300 kill run 400 stat run 300 stat

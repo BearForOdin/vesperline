@@ -1,0 +1,5 @@
+run 20 sel 1 screen 2 run 30 shot obj/shots/m1.png
+new 0 noscan scale 0.6 q 1 pos 2 -20 0 0 break 99 run 4 salvage 5000 screen 4 run 14 shot obj/shots/m2.png armw 2 run 14 shot obj/shots/m3.png
+gun 0 ups screen 4 armw 0 run 12 shot obj/shots/m4.png tab 1 run 14 shot obj/shots/m5.png armor 2 run 8 shot obj/shots/m6.png
+screen 3 run 3 screen 5 run 8 shot obj/shots/m7.png screen 6 run 6 shot obj/shots/m8.png screen 9 run 6 shot obj/shots/m9.png screen 7 run 40 shot obj/shots/m10.png screen 8 run 40 shot obj/shots/m11.png
+screen 3 wire 1 run 8 shot obj/shots/m12.png wire 2 run 8 shot obj/shots/m13.png wire 0 scan 18 run 4 shot obj/shots/m14.png stat

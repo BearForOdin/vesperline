@@ -1,0 +1,26 @@
+seed 7 new 0 noscan scale 0.6 q 1 dt 0.0333 pos 0 -26 0 0 act 0 run 60 gun 0 ups god bot 1 wave 3 run 60
+run 14 shot obj/web/x10.png
+run 14 shot obj/web/x11.png
+run 14 shot obj/web/x12.png
+run 14 shot obj/web/x13.png
+run 14 shot obj/web/x14.png
+run 14 shot obj/web/x15.png
+run 14 shot obj/web/x16.png
+run 14 shot obj/web/x17.png
+run 14 shot obj/web/x18.png
+run 14 shot obj/web/x19.png
+run 14 shot obj/web/x20.png
+run 14 shot obj/web/x21.png
+run 14 shot obj/web/x22.png
+run 14 shot obj/web/x23.png
+run 14 shot obj/web/x24.png
+run 14 shot obj/web/x25.png
+run 14 shot obj/web/x26.png
+run 14 shot obj/web/x27.png
+run 14 shot obj/web/x28.png
+run 14 shot obj/web/x29.png
+run 14 shot obj/web/x30.png
+run 14 shot obj/web/x31.png
+run 14 shot obj/web/x32.png
+run 14 shot obj/web/x33.png
+stat

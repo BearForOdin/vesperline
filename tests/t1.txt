@@ -1,0 +1,11 @@
+touch 1 run 40 shot obj/shots/t0.png pt 0 0 0.09 0.41 run 1 pt 0 2 0.09 0.41 run 20 me shot obj/shots/t1.png
+pt 0 0 0.2 0.87 run 1 pt 0 2 0.2 0.87 run 3 me
+new 0 noscan scale 0.7 q 1 pos 0 -30 0 0 break 99 run 20 me shot obj/shots/t2.png
+pt 0 0 0.1 0.75 run 1 pt 0 1 0.1 0.60 run 20 me shot obj/shots/t3.png pt 0 2 0.1 0.6 run 5
+pt 1 0 0.6 0.4 run 1 pt 1 1 0.7 0.4 run 2 me pt 1 2 0.7 0.4 run 2
+pt 1 0 0.888 0.735 run 8 me pt 1 2 0.888 0.735 run 1 pt 1 0 0.796 0.793 run 1 pt 1 2 0.796 0.793 run 14 me shot obj/shots/t4.png
+pt 1 0 0.6 0.92 run 1 pt 1 2 0.6 0.92 run 20 me
+pt 1 0 0.69 0.05 run 1 pt 1 2 0.69 0.05 run 8 me shot obj/shots/t5.png
+screen 3 pos 2 -20 0 0 salvage 5000 screen 4 run 10 pt 1 0 0.2 0.08 run 1 pt 1 2 0.2 0.08 run 10 pt 1 0 0.85 0.27 run 1 pt 1 2 0.85 0.27 run 3 me shot obj/shots/t6.png pt 1 0 0.85 0.27 run 1 pt 1 2 0.85 0.27 run 3 me shot obj/shots/t7.png
+pt 1 0 0.5 0.94 run 2 pt 1 2 0.5 0.94 run 2 me
+screen 6 run 6 shot obj/shots/t8.png screen 9 run 6 shot obj/shots/t9.png

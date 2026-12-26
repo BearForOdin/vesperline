@@ -1,0 +1,16 @@
+hud 0 new 0 noscan scale 1 q 2 pos 0 -30 0 0 salvage 9000 break 999 dt 0.0333 run 60
+gun 0 ups
+gun 1 ups
+gun 2 ups
+gun 3 ups
+gun 4 ups
+gun 5 ups
+gun 6 ups
+screen 4 dt 0.45 run 1 dt 0.0002
+armw 0 run 14 shot obj/web/w0.png
+armw 1 run 14 shot obj/web/w1.png
+armw 2 run 14 shot obj/web/w2.png
+armw 3 run 14 shot obj/web/w3.png
+armw 4 run 14 shot obj/web/w4.png
+armw 5 run 14 shot obj/web/w5.png
+armw 6 run 14 shot obj/web/w6.png

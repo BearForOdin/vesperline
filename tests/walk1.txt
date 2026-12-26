@@ -1,0 +1,6 @@
+new 0 noscan scale 0.6 q 1 pos 0 -30 0 0 break 99 run 3 dt 0.016667
+bring gait 0 1.5 watch 1 90 3.4 run 40 slide run 60 slide gait 0 3.0 run 40 slide run 60 slide gait 0 4.6 run 30 slide run 60 slide gait 0 7.2 run 30 slide run 45 slide
+run 3 shot obj/shots/a0.png run 5 shot obj/shots/a1.png run 5 shot obj/shots/a2.png run 5 shot obj/shots/a3.png run 5 shot obj/shots/a4.png
+gait 0.001 0 run 6 shot obj/shots/b0.png run 6 shot obj/shots/b1.png run 8 shot obj/shots/b2.png run 10 shot obj/shots/b3.png run 20 shot obj/shots/b4.png slide
+bring gait 0 -3.5 run 20 slide run 5 shot obj/shots/c0.png run 6 shot obj/shots/c1.png run 6 shot obj/shots/c2.png run 6 shot obj/shots/c3.png run 6 shot obj/shots/c4.png slide
+bring watch 1 20 3.4 gait 2.5 2.5 run 20 slide run 5 shot obj/shots/d0.png run 6 shot obj/shots/d1.png run 6 shot obj/shots/d2.png run 6 shot obj/shots/d3.png run 6 shot obj/shots/d4.png slide

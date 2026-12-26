@@ -1,0 +1,5 @@
+new 2 noscan scale 1 q 2 dt 0.0333 act 1 run 5 wave 7 pos 1 -30 4 1 gun 4 ups run 120 pos 1 -30 4 1 foe 0 -1.6 -22 184 foe 0 2.2 -21 184 foe 0 4.6 -19.5 184 foe 1 0.4 -17 184 foe 1 -4 -16 184 run 26 pos 1 -30 4 1 hold 1
+run 3 shot obj/web/y10.png
+run 3 shot obj/web/y11.png
+run 3 shot obj/web/y12.png
+run 3 shot obj/web/y13.png

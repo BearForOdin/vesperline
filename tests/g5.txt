@@ -1,0 +1,7 @@
+run 10 shot obj/shots/n0.png sel 1 screen 2 run 20 shot obj/shots/n1.png
+new 0 noscan scale 0.7 q 1 pos 0 -30 0 0 break 99 run 20 shot obj/shots/n2.png
+pos 2 -20 0 0 salvage 5000 screen 4 run 10 shot obj/shots/n3.png tab 1 run 10 shot obj/shots/n4.png screen 3
+pos 0 -30 0 0 god spawn 0 -2 -20 spawn 0 1 -22 spawn 1 4 -19 spawn 1 -5 -16 run 10 hold 1 run 10 shot obj/shots/n5.png release 1 god spawn 2 0 -18 run 14 shot obj/shots/n6.png
+key 71 run 26 shot obj/shots/n7.png key 88 run 8 shot obj/shots/n8.png
+wire 1 run 4 shot obj/shots/n9.png wire 2 run 4 shot obj/shots/n10.png wire 0 stat
+new 1 run 14 shot obj/shots/n11.png

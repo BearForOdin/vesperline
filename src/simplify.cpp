@@ -1,0 +1,20 @@
+// Half-edge collapse: flat regions melt to a few triangles, while bevels, AO gradients and skinning stay intact.
+#include "core.h"
+#include <unordered_set>
+struct Qd { double a[10]={}; void plane(V3 n,double d,double w){ double x=n.x,y=n.y,z=n.z; a[0]+=w*x*x;a[1]+=w*x*y;a[2]+=w*x*z;a[3]+=w*x*d;a[4]+=w*y*y;a[5]+=w*y*z;a[6]+=w*y*d;a[7]+=w*z*z;a[8]+=w*z*d;a[9]+=w*d*d; } void add(const Qd&o){for(int i=0;i<10;i++)a[i]+=o.a[i];} double ev(V3 p)const{double x=p.x,y=p.y,z=p.z;return a[0]*x*x+2*a[1]*x*y+2*a[2]*x*z+2*a[3]*x+a[4]*y*y+2*a[5]*y*z+2*a[6]*y+a[7]*z*z+2*a[8]*z+a[9];} };
+static V3 un(u32 n){return V3((n&1023)/511.5f-1,((n>>10)&1023)/511.5f-1,((n>>20)&1023)/511.5f-1);}
+void simplifyMesh(LodMesh&M,float vox,float err,float cosN,int attr,float maxEdge){
+ int nv=(int)M.v.size(),nt=(int)M.idx.size()/3; if(nt<64)return; std::vector<Qd> Q(nv); std::vector<std::vector<int>> A(nv); std::vector<u8> dead(nt),lock(nv); std::vector<u16> aoErr(nv); std::vector<int> touched(nv,-1); std::vector<V3> N(nv); for(int i=0;i<nv;i++)N[i]=un(M.v[i].n); auto T=[&](int t)->u32*{return &M.idx[t*3];};
+ for(int t=0;t<nt;t++){ u32*i=T(t); V3 a=M.v[i[0]].p,b=M.v[i[1]].p,c=M.v[i[2]].p,n=cross(b-a,c-a); float l=length(n); if(l>1e-14f){n=n*(1/l); for(int k=0;k<3;k++)Q[i[k]].plane(n,-dot(n,a),l*0.5/3/(vox*vox));} for(int k=0;k<3;k++)A[i[k]].push_back(t); }
+ { std::unordered_set<u64> E; E.reserve(nt*3); for(int t=0;t<nt;t++)for(int k=0;k<3;k++)E.insert((u64(T(t)[k])<<32)|T(t)[(k+1)%3]); for(int t=0;t<nt;t++)for(int k=0;k<3;k++){u32 a=T(t)[k],b=T(t)[(k+1)%3]; if(!E.count((u64(b)<<32)|a))lock[a]=lock[b]=1;} }
+ std::vector<int> mark(nv,0); int mk=0;
+ for(int pass=0;pass<26;pass++){ double lim=sq(err*(pass<12?(pass+1)/12.f:1.f)); int done=0;
+  for(int t=0;t<nt;t++){ if(dead[t])continue; for(int k=0;k<6;k++){ int u=T(t)[k%3],v=T(t)[(k%3+(k<3?1:2))%3]; if(lock[u]||touched[v]==pass||touched[u]==pass)continue; const Vtx&U=M.v[u],&W=M.v[v]; if(dot(N[u],N[v])<cosN)continue;
+    int da=std::max(abs(U.ao-W.ao),abs(U.curv-W.curv)/2); if(aoErr[u]+da>attr)continue; if(U.bi[0]!=W.bi[0]||abs(U.bw[0]-W.bw[0])>28)continue; if(Q[u].ev(W.p)>lim)continue;
+    mk++; int shared=0; for(int q:A[v])if(!dead[q])for(int z=0;z<3;z++)mark[T(q)[z]]=mk; int mk2=mk+1; for(int q:A[u])if(!dead[q])for(int z=0;z<3;z++){int w=T(q)[z];if(w!=u&&w!=v&&mark[w]==mk){shared++;mark[w]=mk2;}} mk=mk2; if(shared!=2)continue;
+    bool ok=true; for(int q:A[u]){ if(dead[q])continue; u32*i=T(q); if((int)i[0]==v||(int)i[1]==v||(int)i[2]==v)continue; V3 p[3],o[3]; V3 an(0,0,0); for(int z=0;z<3;z++){o[z]=M.v[i[z]].p;p[z]=(int)i[z]==u?W.p:o[z];an+=N[(int)i[z]==u?v:i[z]];} V3 n0=cross(o[1]-o[0],o[2]-o[0]),n1=cross(p[1]-p[0],p[2]-p[0]); float l1=length(n1),l0=length(n0); float e=std::max(length2(p[1]-p[0]),std::max(length2(p[2]-p[1]),length2(p[0]-p[2]))); int c0=255,c1=0; for(int z=0;z<3;z++){int cc=(int)i[z]==u?W.curv:M.v[i[z]].curv;c0=std::min(c0,cc);c1=std::max(c1,cc);} if(c1-c0>11&&e>sq(vox*3.2f)&&e>length2(o[1]-o[0])*1.01f&&e>length2(o[2]-o[1])*1.01f&&e>length2(o[0]-o[2])*1.01f){ok=false;break;} if(l1<0.02f*e||e>maxEdge*maxEdge||dot(n0,n1)<0.55f*l0*l1||dot(n1,an)<0.35f*l1*length(an)){ok=false;break;} } if(!ok)continue;
+    for(int q:A[u]){ if(dead[q])continue; u32*i=T(q); if((int)i[0]==v||(int)i[1]==v||(int)i[2]==v){dead[q]=1;continue;} for(int z=0;z<3;z++)if((int)i[z]==u)i[z]=v; A[v].push_back(q); } A[u].clear(); Q[v].add(Q[u]); aoErr[v]=(u16)std::max<int>(aoErr[v],aoErr[u]+da); touched[v]=pass; done++; if(A[v].size()>40){auto&L=A[v];L.erase(std::remove_if(L.begin(),L.end(),[&](int q){return dead[q]!=0;}),L.end());} break; } }
+  if(done<nv/2000+2&&pass>=12)break; }
+ std::vector<int> map(nv,-1); std::vector<Vtx> V2_; std::vector<u32> I2; for(int t=0;t<nt;t++)if(!dead[t])for(int k=0;k<3;k++){u32 i=T(t)[k];if(map[i]<0){map[i]=(int)V2_.size();V2_.push_back(M.v[i]);}I2.push_back(map[i]);}
+ M.v.swap(V2_); M.idx.swap(I2); M.lines.clear(); std::unordered_set<u64> E; for(size_t t=0;t<M.idx.size();t+=3)for(int k=0;k<3;k++){u32 a=M.idx[t+k],b=M.idx[t+(k+1)%3];if(a>b)std::swap(a,b);if(E.insert((u64(a)<<32)|b).second){M.lines.push_back(a);M.lines.push_back(b);}}
+}

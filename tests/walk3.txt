@@ -1,0 +1,2 @@
+new 0 noscan scale 0.6 q 1 pos 0 -30 0 0 break 99 run 3 god alone dt 0.0333
+spawn 4 0 10 watch 2 90 16 run 40 shot obj/shots/h0.png run 8 shot obj/shots/h1.png run 8 shot obj/shots/h2.png run 8 shot obj/shots/h3.png run 8 shot obj/shots/h4.png

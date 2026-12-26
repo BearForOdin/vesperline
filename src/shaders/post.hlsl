@@ -1,0 +1,47 @@
+#include "common.hlsli"
+Texture2D tA:register(t0); Texture2D tB:register(t1); Texture2D<float> tDepth:register(t2); Texture2D tMat:register(t3); Texture2D tC:register(t4);
+VSQ vsFull(uint id:SV_VertexID){ VSQ o; o.uv=float2((id<<1)&2,id&2); o.pos=float4(o.uv*float2(2,-2)+float2(-1,1),0,1); return o; }
+float3 tm(float3 c){ return c/(1+max(c.r,max(c.g,c.b))); } float3 itm(float3 c){ return c/max(1-max(c.r,max(c.g,c.b)),1e-3); }
+float3 ycc(float3 c){ return float3(dot(c,float3(.25,.5,.25)),dot(c,float3(.5,0,-.5)),dot(c,float3(-.25,.5,-.25))); } float3 rgb(float3 c){ float t=c.x-c.z; return float3(t+c.y,c.x+c.z,t-c.y); }
+// temporal upscaler: jittered low-res colour in, full-res history out
+float3 tl(float3 c){ return c/(1+c.g); } float3 itl(float3 c){ return c/max(1-c.g,2e-3); }
+float4 psTAA(VSQ i):SV_Target{ float2 ju=jitter.xy*float2(0.5,-0.5); float2 su=i.uv+ju; float2 sp=su*screen.xy; int2 c=int2(sp); float2 fr=sp-(c+0.5);
+  float3 s0=tl(tA[c].rgb),s1=tl(tA[c+int2(1,0)].rgb),s2=tl(tA[c-int2(1,0)].rgb),s3=tl(tA[c+int2(0,1)].rgb),s4=tl(tA[c-int2(0,1)].rgb);
+  float2 f1=saturate(1-abs(fr)); float w0=f1.x*f1.y+0.05,w1=saturate(fr.x),w2=saturate(-fr.x),w3=saturate(fr.y),w4=saturate(-fr.y); float3 acc=(s0*w0+s1*w1+s2*w2+s3*w3+s4*w4)/(w0+w1+w2+w3+w4);
+  float3 lo=min(s0,min(min(s1,s2),min(s3,s4))),hi=max(s0,max(max(s1,s2),max(s3,s4)));
+  float4 g=tDepth.GatherRed(sPoint,su); float d=max(max(g.x,g.y),max(g.z,g.w)); float2 e=tMat[c].zw-128.0/255.0; float2 vel; bool dyn=any(abs(e)>0.002)||isVM(d); if(dyn)vel=decV(e+128.0/255.0); else { float4 r=float4(rayOf(su,d),0); if(d>0)r=float4(camPos.xyz+r.xyz*viewZ(d),1); float3 h=float3(dot(prevVP[0],r),dot(prevVP[1],r),dot(prevVP[3],r)); vel=i.uv-(h.xy/h.z*float2(0.5,-0.5)+0.5); }
+  float2 pu=i.uv-vel; if(any(pu<0)||any(pu>1)||scanC.w<-0.5)return float4(itl(acc),1);
+  float2 P=pu*outRes.xy,b=floor(P-0.5)+0.5,f=P-b; float2 f0=f*(-0.5+f*(1-0.5*f)),f3=f*f*(-0.5+0.5*f),f2=f*(0.5+f*(2-1.5*f)),f12=1-f0-f3; float2 p0=(b-1)*outRes.zw,p3=(b+2)*outRes.zw,p12=(b+f2/f12)*outRes.zw; float k0=f12.x*f0.y,k1=f0.x*f12.y,k2=f12.x*f12.y,k3=f3.x*f12.y,k4=f12.x*f3.y;
+  float3 h=(tB.SampleLevel(sLin,float2(p12.x,p0.y),0).rgb*k0+tB.SampleLevel(sLin,float2(p0.x,p12.y),0).rgb*k1+tB.SampleLevel(sLin,p12,0).rgb*k2+tB.SampleLevel(sLin,float2(p3.x,p12.y),0).rgb*k3+tB.SampleLevel(sLin,float2(p12.x,p3.y),0).rgb*k4)/(k0+k1+k2+k3+k4); h=tl(max(h,0));
+  float sd=saturate(dot(abs(vel),outRes.xy)*0.05); float3 m=(lo+hi)*0.5,ex=(hi-lo)*lerp(0.62,0.5,sd)+2e-4; h=clamp(h,m-ex,m+ex); float al=lerp(0.05+0.09*w0*f1.x*f1.y,0.20,sd); if(dyn)al=max(al,0.15); return float4(max(itl(lerp(h,acc,al)),0),1); }
+float4 psTAAq(VSQ i):SV_Target{ float2 ju=jitter.xy*float2(0.5,-0.5); float2 su=i.uv+ju; float2 sp=su*screen.xy; int2 c=int2(sp); float2 fr=sp-(c+0.5);
+  float3 s0=tl(tA[c].rgb),s1=tl(tA[c+int2(1,0)].rgb),s2=tl(tA[c-int2(1,0)].rgb),s3=tl(tA[c+int2(0,1)].rgb),s4=tl(tA[c-int2(0,1)].rgb);
+  float2 f1=saturate(1-abs(fr)); float w0=f1.x*f1.y+0.05,w1=saturate(fr.x),w2=saturate(-fr.x),w3=saturate(fr.y),w4=saturate(-fr.y); float3 acc=(s0*w0+s1*w1+s2*w2+s3*w3+s4*w4)/(w0+w1+w2+w3+w4);
+  float3 lo=min(s0,min(min(s1,s2),min(s3,s4))),hi=max(s0,max(max(s1,s2),max(s3,s4)));
+  float4 g=tDepth.GatherRed(sPoint,su); float d=max(max(g.x,g.y),max(g.z,g.w)); float2 e=tMat[c].zw-128.0/255.0; float2 vel; bool dyn=any(abs(e)>0.002)||isVM(d); if(dyn)vel=decV(e+128.0/255.0); else { float4 r=float4(rayOf(su,d),0); if(d>0)r=float4(camPos.xyz+r.xyz*viewZ(d),1); float3 h=float3(dot(prevVP[0],r),dot(prevVP[1],r),dot(prevVP[3],r)); vel=i.uv-(h.xy/h.z*float2(0.5,-0.5)+0.5); }
+  float2 pu=i.uv-vel; if(any(pu<0)||any(pu>1)||scanC.w<-0.5)return float4(itl(acc),1);
+  float3 h=tl(tB.SampleLevel(sLin,pu,0).rgb);
+  float sd=saturate(dot(abs(vel),outRes.xy)*0.05); float3 m=(lo+hi)*0.5,ex=(hi-lo)*lerp(0.62,0.5,sd)+2e-4; h=clamp(h,m-ex,m+ex); float al=lerp(0.05+0.09*w0*f1.x*f1.y,0.20,sd); if(dyn)al=max(al,0.15); return float4(max(itl(lerp(h,acc,al)),0),1); }
+float4 psDown0(VSQ i):SV_Target{ float2 t=outRes.zw; float3 a=tA.SampleLevel(sLin,i.uv+t*float2(-1,-1),0).rgb,b=tA.SampleLevel(sLin,i.uv+t*float2(1,-1),0).rgb,c=tA.SampleLevel(sLin,i.uv+t*float2(-1,1),0).rgb,d=tA.SampleLevel(sLin,i.uv+t*float2(1,1),0).rgb; float wa=1/(1+lum(a)),wb=1/(1+lum(b)),wc=1/(1+lum(c)),wd=1/(1+lum(d)); float3 s=(a*wa+b*wb+c*wc+d*wd)/(wa+wb+wc+wd); return float4(min(s,40),1); }
+cbuffer Blur:register(b1){ float4 bl; };
+float4 psDown(VSQ i):SV_Target{ float2 t=bl.xy; float3 s=tA.SampleLevel(sLin,i.uv,0).rgb*4; s+=tA.SampleLevel(sLin,i.uv+t*float2(-1,-1),0).rgb+tA.SampleLevel(sLin,i.uv+t*float2(1,-1),0).rgb+tA.SampleLevel(sLin,i.uv+t*float2(-1,1),0).rgb+tA.SampleLevel(sLin,i.uv+t,0).rgb; return float4(s/8,1); }
+float4 psUp(VSQ i):SV_Target{ float2 t=bl.xy; float3 s=0; s+=tA.SampleLevel(sLin,i.uv+t*float2(-1,0),0).rgb+tA.SampleLevel(sLin,i.uv+t*float2(1,0),0).rgb+tA.SampleLevel(sLin,i.uv+t*float2(0,-1),0).rgb+tA.SampleLevel(sLin,i.uv+t*float2(0,1),0).rgb; s*=2; s+=tA.SampleLevel(sLin,i.uv+t*float2(-.7,-.7),0).rgb+tA.SampleLevel(sLin,i.uv+t*float2(.7,-.7),0).rgb+tA.SampleLevel(sLin,i.uv+t*float2(-.7,.7),0).rgb+tA.SampleLevel(sLin,i.uv+t*.7,0).rgb; return float4(s/12*bl.z,1); }
+Texture3D tLut:register(t2); // film curve, saturation, contrast and act grade, baked on the CPU (log2 in, square root out)
+// bl: history size and texel. The image is upsampled and sharpened here in one go.
+float4 psFinal(VSQ i):SV_Target{ float2 q=i.uv-0.5,uv=i.uv,t=bl.zw; float asp=outRes.x*outRes.w; float r2=dot(q,q); float3 c=tA.SampleLevel(sLin,uv,0).rgb; float hurt=post.y; float ca=(0.006*hurt+0.0035*post2.y+0.003*post.w)*r2*4; [branch] if(ca>0.0012){ c.r=tA.SampleLevel(sLin,uv+q*ca,0).r; c.b=tA.SampleLevel(sLin,uv-q*ca,0).b; }
+  float n=(tA.SampleLevel(sLin,uv+float2(t.x,0),0).g+tA.SampleLevel(sLin,uv-float2(t.x,0),0).g+tA.SampleLevel(sLin,uv+float2(0,t.y),0).g+tA.SampleLevel(sLin,uv-float2(0,t.y),0).g)*0.25; c*=clamp(1+bl.x*(c.g-n)/max(c.g+0.04,n),0.6,1.5); float3 bm=tB.SampleLevel(sLin,uv,0).rgb; c+=bm*grade.w;
+  float sc=post2.x; [branch] if(sc>0.01){ float2 s=float2(q.x*asp,q.y); float r=length(s); c*=lerp(1,smoothstep(0.455,0.44,r),sc); c+=sc*bm*0.05*smoothstep(0.46,0.40,r); }
+  c*=post.x*(1-r2*0.85); c=tLut.SampleLevel(sLin,(log2(max(c,0)+0.0009765625)+10)*(31.0/(16*32))+0.5/32,0).rgb; c*=c;
+  [branch] if(hurt+post.z+post2.y>0.002){ float l=lum(c); c=lerp(c,l.xxx,0.55*hurt); c=lerp(c,float3(0.42,0.015,0.01)*(0.35+l),saturate(r2*3.2-0.12)*hurt); float sh_=post.z; if(sh_>0){ float2 g=uv*float2(asp,1)*17; float2 s2=float2(1,1.732); float2 a=fmod(g,s2)-s2*0.5,b=fmod(g+s2*0.5,s2)-s2*0.5; float2 hq=abs(dot(a,a)<dot(b,b)?a:b); float hx=max(hq.x,dot(hq,float2(0.5,0.866))); c+=float3(0.35,0.8,1.0)*(0.10+0.55*smoothstep(0.42,0.49,hx))*saturate(r2*3.6-0.85)*sh_; } c=lerp(c,1,saturate(post2.y)*0.85); }
+  float gr=ign(i.pos.xy+37*frac(misc.x*0.618))-0.5; return float4(c+gr*0.020*(c+0.03),1); }
+float4 psCopy(VSQ i):SV_Target{ return tA.SampleLevel(sLin,i.uv,0); }
+// ---- interface: every shape is one instanced quad
+struct UIq { float4 rc; float4 uv; float4 c0; float4 c1; float4 par; }; StructuredBuffer<UIq> uiq:register(t5); Texture2D<float> tFont:register(t6); // par: type, a, b, c
+struct UV { float4 pos:SV_Position; float2 q:TEXCOORD0; float2 px:TEXCOORD1; nointerpolation uint id:TEXCOORD2; };
+UV vsUI(uint vid:SV_VertexID,uint iid:SV_InstanceID){ UV o; UIq U=uiq[iid]; float2 c=float2(vid&1,vid>>1); float2 p=U.rc.xy+c*U.rc.zw; o.q=c; o.px=c*U.rc.zw; o.pos=float4(p*outRes.zw*float2(2,-2)+float2(-1,1),0,1); o.id=iid; return o; }
+float sdRR(float2 p,float2 h,float r){ float2 d=abs(p)-h+r; return length(max(d,0))+min(max(d.x,d.y),0)-r; }
+float4 psUI(UV i):SV_Target{ UIq U=uiq[i.id]; float ty=U.par.x; [branch] if(ty>8.5){ float2 e=min(i.q,1-i.q); float2 k=smoothstep(0,U.par.yz,e); return float4(U.c0.rgb,U.c0.a*k.x*k.y); } float4 c=lerp(U.c0,U.c1,i.q.y); float a=1; float2 h=U.rc.zw*0.5,p=i.px-h; [branch] if(ty<0.5){ float2 uv=lerp(U.uv.xy,U.uv.zw,i.q); a=tFont.SampleLevel(sLin,uv,0); } else [branch] if(ty<1.5){ a=saturate(0.5-sdRR(p,h,U.par.y)); } else [branch] if(ty<2.5){ float d=sdRR(p,h-0.5,U.par.y); a=saturate(U.par.z*0.5+0.5-abs(d+U.par.z*0.5)); }
+  else [branch] if(ty<3.5){ float r=length(p),R=h.x-1; float d=abs(r-R+U.par.y*0.5)-U.par.y*0.5; float an=atan2(p.x,-p.y)/6.2831853; an=an<0?an+1:an; float s=U.par.z,e=U.par.w; float in_=s<=e?(an>=s&&an<=e):(an>=s||an<=e); a=saturate(0.5-d)*in_; } else [branch] if(ty<4.5){ // slanted bar with fill
+    float sk=U.par.z; float x=i.px.x-(1-i.q.y)*sk; float w=U.rc.z-abs(sk); if(sk<0)x+=0; float e=min(x,w-x); a=saturate(e+0.5)*saturate(min(i.px.y,U.rc.w-i.px.y)+0.5); float f=x/w; c=f<=U.par.y?U.c0:U.c1; if(U.par.w>0){ float s=frac(f*U.par.w); a*=smoothstep(0,0.03*U.par.w/ max(w,1)*40,min(s,1-s)*1.0+0.0); } }
+  else [branch] if(ty<5.5){ float2 u=U.uv.xy,v=U.uv.zw; float2 pa=i.px-u,ba=v-u; float t=saturate(dot(pa,ba)/max(dot(ba,ba),1e-4)); a=saturate(U.par.y*0.5+0.5-length(pa-ba*t)); } else [branch] if(ty<6.5){ float r=length(p)/h.x; a=pow(saturate(1-r),U.par.y); } else [branch] if(ty<7.5){ float k=abs(p.x)/h.x+abs(p.y)/h.y; float w=2/h.x; a=saturate((1-k)/w*1.4)*(U.par.y>0?saturate((k-1+U.par.y/h.x*1.6)/w*1.4+1):1); }
+  else { c=tC.SampleLevel(sLin,lerp(U.uv.xy,U.uv.zw,i.q),0)*c; a=saturate(0.5-sdRR(p,h,U.par.y)); return float4(c.rgb,U.c0.a*a); } return float4(c.rgb,c.a*a); }

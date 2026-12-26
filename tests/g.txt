@@ -1,0 +1,9 @@
+new 0 noscan scale 0.6 q 1 pos 2 -20 0 0 break 99 run 8
+gun 0 run 14 shot obj/shots/g0h.png hold 2 run 12 shot obj/shots/g0a.png release 2 run 4
+gun 1 run 14 shot obj/shots/g1h.png hold 2 run 12 shot obj/shots/g1a.png release 2 run 4
+gun 2 run 14 shot obj/shots/g2h.png hold 2 run 12 shot obj/shots/g2a.png release 2 run 4
+gun 3 run 14 shot obj/shots/g3h.png hold 2 run 12 shot obj/shots/g3a.png release 2 run 4
+gun 4 run 14 shot obj/shots/g4h.png hold 2 run 12 shot obj/shots/g4a.png release 2 run 4
+gun 5 run 14 shot obj/shots/g5h.png hold 2 run 12 shot obj/shots/g5a.png release 2 run 4
+gun 6 run 14 shot obj/shots/g6h.png hold 2 run 12 shot obj/shots/g6a.png release 2 run 4
+gun 0 run 12 clock hold 1 run 4 shot obj/shots/fire0.png release 1 key 82 run 12 shot obj/shots/rel1.png run 12 shot obj/shots/rel2.png run 14 shot obj/shots/rel3.png run 20 key 86 run 4 shot obj/shots/melee.png run 14 key 71 run 6 shot obj/shots/nade.png stat
