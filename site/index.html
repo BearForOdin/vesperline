@@ -65,6 +65,8 @@ h1{font-size:clamp(58px,10.4vw,152px);line-height:.84;letter-spacing:.035em;marg
 .btn small{display:block;font:400 15px/1.35 var(--body);letter-spacing:0;opacity:.86}
 .btn:hover{background:#46202f}
 .btn:active{transform:translateY(1px)}
+.get .give{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.get .give:hover{background:var(--ink);color:#fff}
 
 section{padding:0 var(--pad) 84px}
 .lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 56px;align-items:end;margin-bottom:38px}
@@ -128,6 +130,7 @@ footer p{max-width:78ch}
 @media (max-width:1000px){
   .title{grid-template-columns:1fr}
   .get{grid-template-columns:repeat(2,minmax(0,1fr));width:auto}
+  .get .give{grid-column:1/-1}
   .lead{grid-template-columns:1fr;align-items:start}
   .rack{grid-template-columns:1fr;gap:12px}
   .rack figure{order:-1;margin:0 calc(var(--pad)*-1)}
@@ -192,6 +195,7 @@ footer p{max-width:78ch}
   <div class="get">
     <a class="btn" data-file="windows" href="https://drive.google.com/uc?export=download&amp;id=1dTUentprqlEcelX2hkS_GrAk7fItHdiK">Download for Windows<small>86 MB, Windows 10 or 11</small></a>
     <a class="btn" data-file="android" href="https://drive.google.com/uc?export=download&amp;id=1wUXRQpB75N__ksd9Oq37UCzO5TgaIk8_">Download for Android<small>27 MB, Android 10 or newer</small></a>
+    <a class="btn give" href="https://paystack.shop/pay/csw2x5nyku">Support the game<small>Funds an open-world online version</small></a>
   </div>
 </div>
 
@@ -309,7 +313,7 @@ footer p{max-width:78ch}
 
 <footer>
   <div class="tip">
-    <p>Vesperline is free, and nothing in it is locked. If you enjoyed it, you can send a tip of any size.</p>
+    <p>Vesperline is free, and nothing in it is locked. If you enjoyed it, you can send a tip of any size. Tips go toward making an open-world online version.</p>
     <a class="btn" id="support" href="https://paystack.shop/pay/csw2x5nyku">Support the game</a>
   </div>
   <p>Created by <a href="https://selasi.is-a.dev">Selasi</a></p>
