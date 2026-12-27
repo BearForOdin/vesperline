@@ -1,0 +1,5 @@
+new 0 noscan break 999 dt 0.0167 hud 0 run 5 feet
+pose 0 1 -26.6 -28.9 34 pose 1 2 -24.0 -30.3 46 foe 0 -17 -21 215 foe 1 -9 -17 225 foe 2 -3 -22 235 foe 0 -14 -23.5 235 run 5 feet
+lift 1.2 run 3 feet run 40 feet run 60 feet run 60 feet
+lift 0.4 run 40 feet run 60 feet
+unhold run 120 feet run 60 feet run 60 feet run 60 feet

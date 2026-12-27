@@ -1,0 +1,4 @@
+new 1 noscan scale 0.5 q 0 god bot 1 dt 0.0167 norender 1
+act 0 wave 3 run 200 run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet stat
+act 1 wave 7 run 200 run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet stat
+act 2 wave 12 run 200 run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet run 53 feet stat

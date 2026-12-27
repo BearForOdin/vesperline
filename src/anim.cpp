@@ -12,7 +12,7 @@ u32 stepFeet(Feet&f, int n, const V3*home, V3 vel, float dt, float trigger, floa
   V3 fv = flat(vel); float sp = length(fv); dur = std::min(dur, 1.7f * trigger / std::max(0.1f, sp)); V3 lead = fv * (trigger * 0.85f * sat(sp / 1.2f) / std::max(0.1f, sp));
   u32 landed = 0; if (!f.init) { for (int i = 0; i < n; i++) { f.pos[i] = home[i]; f.t[i] = 1; } f.init = true; } int moving[2] = {}; for (int i = 0; i < n; i++) if (f.t[i] < 1) moving[group[i]]++;
   for (int i = 0; i < n; i++) { if (f.t[i] < 1) { f.t[i] += dt / dur; float t = sat(f.t[i]); V3 tgt = home[i] + fv * (dur * (1 - t)) + lead; float g = world::floorY(V3(tgt.x, home[i].y, tgt.z), 0.9f, 1.6f); tgt.y = g > -1e8f ? g : home[i].y; f.to[i] = tgt; float s = t * t * (3 - 2 * t); f.pos[i] = lerp(f.from[i], tgt, s); f.pos[i].y += lift * sinf(PI * t); if (f.t[i] >= 1) { f.pos[i] = tgt; landed |= 1u << i; } }
-    else { V3 e = home[i] - f.pos[i]; float d = length(flat(e)); bool far_ = d > trigger * 2.6f; if (far_ && d > trigger * 7) { f.pos[i] = home[i]; continue; } if ((d > trigger && !moving[group[i] ^ 1]) || far_ || fabsf(e.y) > lift * 3) { f.from[i] = f.pos[i]; f.to[i] = home[i]; f.t[i] = 0; moving[group[i]]++; } } }
+    else { V3 e = home[i] - f.pos[i]; float d = length(flat(e)); bool far_ = d > trigger * 2.6f; if (far_ && d > trigger * 7) { f.pos[i] = home[i]; continue; } if ((d > trigger && !moving[group[i] ^ 1]) || far_ || fabsf(e.y) > lift * 3) { f.from[i] = f.pos[i]; f.to[i] = home[i]; f.t[i] = 0; moving[group[i]]++; } else if (fabsf(e.y) > 0.01f) { float g = world::floorY(V3(f.pos[i].x, home[i].y, f.pos[i].z), 0.9f, 1.6f); if (g > -1e8f) f.pos[i].y = damp(f.pos[i].y, g, 22, dt); } } }
   return landed;
 }
 // ------------------------------------------------------------------ people
@@ -26,7 +26,8 @@ u32 walk(Gait&g, float&phase, V3 pos, float yaw, V3 vel, bool ground, float crou
   float mv = sat(sp * 1.2f), run = smooth(2.f, 6.f, sp), cad = cadence(sp), du = duty(sp), L = sp * du / cad; float wide = lerp(0.125f, 0.09f, sat(sp / 6)) + 0.03f * crouch; V3 hr(cosf(fy), 0, -sinf(fy)), hf(sinf(fy), 0, cosf(fy));
   auto home = [&](int s, float u) { V3 p = pos + hr * (s ? -wide : wide) + hf * lerp(0.13f, 0.07f, mv); if (go) p += dir * (lerp(-0.04f, -0.17f, run) * mv + L * (0.5f - u)); else p += hf * ((s ? 0.10f : -0.06f) * (0.35f + crouch)); return p; };
   auto floor_ = [&](V3 p) { float y = world::floorY(V3(p.x, pos.y, p.z), 0.45f, 0.6f); return y > -1e8f ? y : pos.y; };
-  if (g.init && length2(flat(g.at[0] + g.at[1]) * 0.5f - flat(pos)) > 1.6f) g.init = false; if (!g.init || !ground) { for (int s = 0; s < 2; s++) { g.at[s] = home(s, 0.5f); if (ground) g.at[s].y = floor_(g.at[s]); g.up[s] = damp(g.up[s], 0, 12, dt); g.roll[s] = damp(g.roll[s], 0, 12, dt); g.yaw[s] = fy; g.plant[s] = true; g.q[s] = 1; } g.init = true; g.moving = false; g.drop = damp(g.drop, 0, 10, dt); return 0; }
+  if (g.init && length2(flat(g.at[0] + g.at[1]) * 0.5f - flat(pos)) > 1.6f) g.init = false; if (!g.init || !ground) { for (int s = 0; s < 2; s++) { g.at[s] = home(s, 0.5f); if (ground) g.at[s].y = floor_(g.at[s]); g.up[s] = damp(g.up[s], 0, 12, dt); g.roll[s] = damp(g.roll[s], 0, 12, dt); g.yaw[s] = fy; g.plant[s] = true; g.q[s] = 1; } g.init = true; g.moving = false; g.air = !ground; g.drop = damp(g.drop, 0, 10, dt); return 0; }
+  if (g.air) { g.air = false; for (int s = 0; s < 2; s++) g.at[s].y = floor_(g.at[s]); }   // just landed: the feet still have the height of the last frame in the air
   if (go) {
     if (!g.moving) { int s = dot(g.at[0] - g.at[1], dir) <= 0 ? 0 : 1; if (g.q[1 - s] < 1) s = 1 - s; phase = floorf(phase) + du - (s ? 0.5f : 0.f) + 1e-4f; g.moving = true; } else phase += dt * cad;
     float fwd = clampf(dot(dir, hf), -1, 1), off = lerp(0.78f, 1.02f, run) * (fwd > 0 ? lerp(0.45f, 1, fwd) : 0.35f), hit = -lerp(0.30f, 0.05f, run) * std::max(0.f, fwd);
@@ -36,7 +37,7 @@ u32 walk(Gait&g, float&phase, V3 pos, float yaw, V3 vel, bool ground, float crou
   } else {   // standing: step back to a natural stance one foot at a time
     if (g.moving) { g.moving = false; for (int s = 0; s < 2; s++) if (!g.plant[s]) { g.from[s] = g.at[s]; g.upFrom[s] = g.up[s]; g.yawFrom[s] = g.yaw[s]; g.q[s] = 0; } }
     for (int s = 0; s < 2; s++) { V3 h = home(s, 0.5f); if (g.q[s] >= 1) { float d = length(flat(g.at[s] - h)), a = fabsf(wrapPi(g.yaw[s] - fy)); if ((d > 0.13f || a > 0.5f) && g.q[1 - s] >= 1) { g.q[s] = 0; g.from[s] = g.at[s]; g.upFrom[s] = g.up[s]; g.yawFrom[s] = g.yaw[s]; g.plant[s] = false; } }
-      if (g.q[s] < 1) { g.q[s] = std::min(1.f, g.q[s] + dt / 0.30f); float q = g.q[s], e = q * q * (3 - 2 * q); h.y = floor_(h); g.at[s] = lerp(g.from[s], h, e); g.up[s] = g.upFrom[s] * (1 - e) + 0.06f * sinf(PI * q); g.yaw[s] = g.yawFrom[s] + wrapPi(fy - g.yawFrom[s]) * e; if (q >= 1) { g.plant[s] = true; landed |= 1u << s; } } else g.up[s] = damp(g.up[s], 0, 30, dt); g.roll[s] = damp(g.roll[s], 0, 14, dt); }
+      if (g.q[s] < 1) { g.q[s] = std::min(1.f, g.q[s] + dt / 0.30f); float q = g.q[s], e = q * q * (3 - 2 * q); h.y = floor_(h); g.at[s] = lerp(g.from[s], h, e); g.up[s] = g.upFrom[s] * (1 - e) + 0.06f * sinf(PI * q); g.yaw[s] = g.yawFrom[s] + wrapPi(fy - g.yawFrom[s]) * e; if (q >= 1) { g.plant[s] = true; landed |= 1u << s; } } else { g.up[s] = damp(g.up[s], 0, 30, dt); g.at[s].y = damp(g.at[s].y, floor_(g.at[s]), 20, dt); } g.roll[s] = damp(g.roll[s], 0, 14, dt); }
   }
   float lo = std::min(g.at[0].y, g.at[1].y) - pos.y; g.drop = damp(g.drop, clampf(lo, -0.28f, 0.f) * 0.8f, 9, dt); g.sp = sp; return landed;
 }

@@ -1,0 +1,2 @@
+hud 0 new 0 noscan scale 1 q 1 break 999 dt 0.0333 pos -60 -60 0 0 run 20
+pose 0 1 -26.6 -28.9 34 pose 1 2 -24.6 -30.3 46 foe 0 -28.6 -29.6 60 run 20 lift 1.2 run 40 feet cam -28.4 0.7 -25.2 155 4 40 run 6 shot obj/shots/feet_a.png

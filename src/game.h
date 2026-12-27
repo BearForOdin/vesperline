@@ -34,7 +34,7 @@ namespace anim {
 struct Feet { V3 pos[6], from[6], to[6]; float t[6]; bool init = false; };
 u32   stepFeet(Feet&f, int n, const V3*home, V3 vel, float dt, float trigger, float dur, float lift, const u8*group);
 // people: each foot is locked to the ground where it lands and stays there until it is lifted
-struct Gait { V3 at[2], from[2]; float up[2] = {}, upFrom[2] = {}, roll[2] = {}, yaw[2] = {}, yawFrom[2] = {}, q[2] = {1, 1}; bool plant[2] = {true, true}; float hip = 0, drop = 0, sp = 0; bool rev = false, moving = false, init = false; };
+struct Gait { V3 at[2], from[2]; float up[2] = {}, upFrom[2] = {}, roll[2] = {}, yaw[2] = {}, yawFrom[2] = {}, q[2] = {1, 1}; bool plant[2] = {true, true}; float hip = 0, drop = 0, sp = 0; bool rev = false, moving = false, init = false, air = false; };
 float cadence(float speed); float duty(float speed);                              // full cycles per second, and the share of a cycle a foot is down
 u32   walk(Gait&g, float&phase, V3 pos, float yaw, V3 vel, bool ground, float crouch, float dt);
 struct HumanPose { const Gait*gait = nullptr; V3 pos; float yaw = 0; V3 vel; float phase = 0, aimPitch = 0, crouch = 0, air = 0, relax = 0, reload = -1, recoil = 0, flinch = 0, down = 0, time = 0, lookYaw = 0; const MeshAsset*gun = nullptr; };
