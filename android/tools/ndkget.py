@@ -1,4 +1,4 @@
-# Fetches only the ARM64 parts of the Android NDK out of the official zip, with HTTP range requests.
+# Fetches only the ARM parts (64-bit and 32-bit) of the Android NDK out of the official zip, with HTTP range requests.
 import sys,struct,zlib,os,urllib.request,concurrent.futures as cf
 URL='https://dl.google.com/android/repository/android-ndk-r27c-windows.zip'; OUT=sys.argv[1]; MODE=sys.argv[2]
 def rng(a,b):
@@ -20,9 +20,9 @@ def want(n):
     if not n.startswith(T): return False
     q=n[len(T):]
     if q.startswith('bin/'): b=q[4:]; return b in('clang++.exe','ld.lld.exe','llvm-strip.exe','llvm-readelf.exe') or (b.endswith('.dll') and 'lldb' not in b)
-    if q.startswith('lib/clang/'): return '/include/' in q and not any(k in q for k in('avx','amx','cuda','openmp','hlsl','opencl','riscv','sve','rvv')) or 'libclang_rt.builtins-aarch64-android' in q or ('/aarch64/' in q and ('libunwind' in q or 'libatomic' in q))
-    if q.startswith('sysroot/usr/include/'): r=q[20:]; return r.startswith(('c++','aarch64','android','asm-generic','bits','sys','linux','EGL','GLES','KHR','aaudio','machine','net','arpa','netinet')) or '/' not in r
-    if q.startswith('sysroot/usr/lib/aarch64-linux-android/'): r=q.split('/',4)[4]; return r.startswith('29/') or r.startswith(('libc++_static','libc++abi','libunwind'))
+    if q.startswith('lib/clang/'): return '/include/' in q and not any(k in q for k in('avx','amx','cuda','openmp','hlsl','opencl','riscv','sve','rvv')) or 'libclang_rt.builtins-aarch64-android' in q or 'libclang_rt.builtins-arm-android' in q or (('/aarch64/' in q or '/arm/' in q) and ('libunwind' in q or 'libatomic' in q))
+    if q.startswith('sysroot/usr/include/'): r=q[20:]; return r.startswith(('c++','aarch64','arm-linux','android','asm-generic','bits','sys','linux','EGL','GLES','KHR','aaudio','machine','net','arpa','netinet')) or '/' not in r
+    if q.startswith(('sysroot/usr/lib/aarch64-linux-android/','sysroot/usr/lib/arm-linux-androideabi/')): r=q.split('/',4)[4]; return r.startswith('29/') or r.startswith(('libc++_static','libc++abi','libunwind'))
     return False
 W=sorted([f for f in fs if want(f[0])],key=lambda f:f[5]); print(len(fs),'files in archive,',len(W),'wanted, download',sum(f[3] for f in W)//1048576,'MB, unpacked',sum(f[4] for f in W)//1048576,'MB')
 if MODE=='list':

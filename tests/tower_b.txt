@@ -1,0 +1,4 @@
+hud 0 new 1 noscan scale 0.42 q 0 pos 3 -4 -40 6 break 999 dt 0.0333 run 40 pose 0 0 60 60 0 pose 1 2 62 60 0 run 5
+cam 5.5 1.7 -7.5 -28 -12 62 run 10 shot obj/web/twb0.png
+cam 14 1.7 -20 -36 -14 60 run 10 shot obj/web/twb1.png
+cam -29.4 0.85 -34.6 38 -6 50 run 10 shot obj/web/twb2.png

@@ -27,6 +27,9 @@ inline float groove(float d,float g,float depth,float w){ return std::max(d,-(st
 // oriented box between two points, with half width/height
 inline float sBoxAB(V3 p,V3 a,V3 b,V3 up,float hw,float hh,float r){ V3 z=b-a; float l=length(z); z=z/l; V3 x=normalize(cross(up,z)),y=cross(z,x); V3 q=p-(a+b)*0.5f; return sBox({dot(q,x),dot(q,y),dot(q,z)},{0,0,0},{hw,hh,l*0.5f},r); }
 
+extern thread_local float gVox;                                                              // voxel size of the mesh being made
+inline float thin(float h){ return std::max(h,gVox*0.72f); }                                // half thickness that a coarse mesh can still hold in one piece
+
 typedef std::function<float(V3,int&)> Sdf;
 struct Layer { int mat, part, bone; float vox; Sdf f; V3 lo, hi; };    // bone >=0 rigid, -1 automatic skin weights, -2 chosen by f
 struct Model { std::string name; std::vector<BoneDef> bones; std::vector<Layer> layers; std::vector<V4> sockets; float aoR=0.12f, curvR=0.008f, simp=0.11f; std::vector<float> lods={1,2,4};

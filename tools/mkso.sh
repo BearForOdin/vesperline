@@ -1,5 +1,5 @@
-# mkso.sh [arm64|x64]: compile the game for Android into obj/<abi>/libvesperline.so
-cd "$(dirname "${BASH_SOURCE[0]}")/.."; A=${1:-arm64}; case $A in arm64) T=aarch64-linux-android29; M="-march=armv8-a+simd";; x64) T=x86_64-linux-android29; M="-msse4.2";; esac
+# mkso.sh [arm64|arm|x64]: compile the game for Android into obj/<abi>/libvesperline.so
+cd "$(dirname "${BASH_SOURCE[0]}")/.."; A=${1:-arm64}; case $A in arm64) T=aarch64-linux-android29; M="-march=armv8-a+simd";; arm) T=armv7a-linux-androideabi29; M="-march=armv7-a -mfpu=neon";; x64) T=x86_64-linux-android29; M="-msse4.2";; esac
 N=$(pwd -W)/android/ndk/toolchains/llvm/prebuilt/windows-x86_64; G=android/ndk/sources/android/native_app_glue; O=obj/$A; mkdir -p $O; export N T M G O
 C="$N/bin/clang++.exe --target=$T --sysroot=$N/sysroot -O2 -ffast-math -fno-finite-math-only -fPIC -fvisibility=hidden -ffunction-sections -fdata-sections -std=c++17 $M -DNDEBUG -w -I$G -Isrc"; export C
 one() { s=$1; b=$(basename $s .cpp); [ $s = src/android/main.cpp ] && b=android_main; [ $O/$b.o -nt $s ] && [ $O/$b.o -nt src/game.h ] && [ $O/$b.o -nt src/core.h ] && [ $O/$b.o -nt src/gfx.h ] && [ $O/$b.o -nt src/gl/shaders.h ] && exit 0; $C -include src/pch.h -c $s -o $O/$b.o 2> $O/$b.txt || { echo "== $s"; grep -E "error" $O/$b.txt | head -12; rm -f $O/$b.o; exit 1; }; }; export -f one

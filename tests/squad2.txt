@@ -1,0 +1,1 @@
+hud 0 new 1 noscan scale 1 q 2 act 0 pos 60 60 0 0 break 999 dt 0.0333 run 20 pose 0 2 20 -8 98 run 150 cam 23.5 0.8 -8.4 -86 -4 40 run 10 feet shot obj/web/q2.png

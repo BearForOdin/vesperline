@@ -1,5 +1,6 @@
 // Turns SDF layers into skinned, AO/curvature-baked meshes (projected surface nets).
 #include "sdf.h"
+thread_local float gVox=0;
 static V3 grad(const Sdf&f,V3 p,float e){ int b; const V3 k1(1,-1,-1),k2(-1,-1,1),k3(-1,1,-1),k4(1,1,1); return k1*f(p+k1*e,b)+k2*f(p+k2*e,b)+k3*f(p+k3*e,b)+k4*f(p+k4*e,b); }
 static void meshLayer(const Model&m,const Layer&L,float vox,LodMesh&out){
  V3 ext=L.hi-L.lo; int nx=(int)ceilf(ext.x/vox)+2,ny=(int)ceilf(ext.y/vox)+2,nz=(int)ceilf(ext.z/vox)+2; V3 o=L.lo-V3(vox*0.61f);
@@ -47,7 +48,7 @@ void simplifyMesh(LodMesh&M,float vox,float err,float cosN,int attr,float maxEdg
 void bakeModel(const Model&m,MeshAsset&out){
  out.bones=m.bones; out.sockets=m.sockets; out.lod.assign(m.lods.size(),{}); out.lo=V3(1e9f); out.hi=V3(-1e9f);
  int NL=(int)m.layers.size(),ND=(int)m.lods.size(); std::vector<LodMesh> tmp(NL*ND);
- parallelFor(NL*ND,[&](int q){ int l=q%NL,d=q/NL; float v=m.layers[l].vox*m.lods[d]; meshLayer(m,m.layers[l],v,tmp[q]); simplifyMesh(tmp[q],v,m.simp*(d?1.6f:1.f),d?0.90f:0.955f,d?26:14,v*48); });
+ parallelFor(NL*ND,[&](int q){ int l=q%NL,d=q/NL; float v=m.layers[l].vox*m.lods[d]; gVox=v; meshLayer(m,m.layers[l],v,tmp[q]); simplifyMesh(tmp[q],v,m.simp*(d?1.6f:1.f),d?0.90f:0.955f,d?26:14,v*48); });
  for(int d=0;d<ND;d++){ LodMesh&o=out.lod[d]; int maxPart=0; for(auto&l:m.layers)maxPart=std::max(maxPart,l.part);
   for(int part=0;part<=maxPart;part++){ SubMesh s={(u32)part,(u32)o.idx.size(),0,(u32)o.lines.size(),0};
    for(int l=0;l<NL;l++)if(m.layers[l].part==part){ LodMesh&t=tmp[d*NL+l]; std::vector<int> map(t.v.size(),-1); auto R=[&](u32 i){ if(map[i]<0){map[i]=(int)o.v.size();o.v.push_back(t.v[i]);out.lo=vmin(out.lo,t.v[i].p);out.hi=vmax(out.hi,t.v[i].p);} return (u32)map[i]; };

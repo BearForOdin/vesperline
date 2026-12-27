@@ -4,7 +4,7 @@ A first-person sci-fi shooter for Windows and Android, written in C++ with its o
 
 ![Three soldiers face a giant creature at sunset](site/img/share.jpg)
 
-Download version 1.0.2 from Google Drive: **[VESPERLINE.exe](https://drive.google.com/uc?export=download&id=1dTUentprqlEcelX2hkS_GrAk7fItHdiK)** for Windows 10 and 11, **[VESPERLINE.apk](https://drive.google.com/uc?export=download&id=1wUXRQpB75N__ksd9Oq37UCzO5TgaIk8_)** for Android 10 and newer.
+Download from Google Drive: **[VESPERLINE.exe](https://drive.google.com/uc?export=download&id=1dTUentprqlEcelX2hkS_GrAk7fItHdiK)** for Windows 10 and 11 (version 1.0.2), **[VESPERLINE.apk](https://drive.google.com/uc?export=download&id=1wUXRQpB75N__ksd9Oq37UCzO5TgaIk8_)** for Android 10 and newer (version 1.0.3).
 
 - Three soldiers with their own abilities. The two you leave out fight beside you.
 - Seven weapons with four upgrades each and five armour upgrades. New parts appear on the gun and the suit.
@@ -37,6 +37,7 @@ You also need the Android SDK (build-tools 36.0.0 and platform android-36), and 
 mkdir -p android/ndk && python android/tools/ndkget.py android/ndk get   # only the parts of the NDK that are used
 bash tools/mkassets.sh                           # smaller textures and models for phones
 bash tools/mkso.sh arm64
+bash tools/mkso.sh arm                           # for phones with a 32-bit Android
 bash tools/mkapk.sh                              # dist/VESPERLINE.apk, signed
 ```
 

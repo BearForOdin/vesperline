@@ -1,4 +1,4 @@
-# mkapk.sh: package, align, sign and verify dist/VESPERLINE.apk   (run mkso.sh first)
+# mkapk.sh: package, align, sign and verify dist/VESPERLINE.apk   (run mkso.sh arm64 and mkso.sh arm first: the APK holds both, because many cheap phones run a 32-bit Android)
 cd "$(dirname "${BASH_SOURCE[0]}")/.."; R=$(pwd -W); S=${ANDROID_HOME:-$(cygpath -m "$LOCALAPPDATA")/Android/Sdk}; B=$S/build-tools/36.0.0; J=$(ls -d android/dl/jre/x/*/bin); O=obj/apk; export TMP=$(pwd -W)/obj TEMP=$(pwd -W)/obj
 rm -rf $O; mkdir -p $O dist; $B/aapt2.exe compile --dir android/app/res -o $O/res.zip || exit 1
 $B/aapt2.exe link -o $O/base.apk -I $S/platforms/android-36/android.jar --manifest android/app/AndroidManifest.xml -A android/assets --min-sdk-version 29 --target-sdk-version 34 $O/res.zip || exit 1
@@ -8,9 +8,9 @@ src=zipfile.ZipFile('obj/apk/base.apk'); z=zipfile.ZipFile('obj/apk/full.apk','w
 def put(n,d,store):
     i=zipfile.ZipInfo(n,(2026,1,1,0,0,0)); i.compress_type=zipfile.ZIP_STORED if store else zipfile.ZIP_DEFLATED; z.writestr(i,d,compresslevel=None if store else 9)
 for n in src.namelist(): put(n,src.read(n),n=='resources.arsc' or n.endswith('.png'))
-for abi,d in (('arm64-v8a','arm64'),('x86_64','x64')):
+for abi,d in (('arm64-v8a','arm64'),('armeabi-v7a','arm'),('x86_64','x64')):
     f=f'obj/{d}/libvesperline.so'
-    if d=='arm64' or ('x64' in sys.argv[1:] and os.path.exists(f)): put(f'lib/{abi}/libvesperline.so',open(f,'rb').read(),True)
+    if d!='x64' or ('x64' in sys.argv[1:] and os.path.exists(f)): put(f'lib/{abi}/libvesperline.so',open(f,'rb').read(),True)
 z.close()
 P
 $B/zipalign.exe -f -P 16 4 $O/full.apk $O/aligned.apk || exit 1
